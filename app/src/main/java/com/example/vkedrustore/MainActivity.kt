@@ -70,7 +70,14 @@ fun Greeting(modifier: Modifier = Modifier) {
                 context.startActivity(intentCall)
             }
         }) { Text("Позвонить другу") }
+        Button(onClick = {
+            val intentShare = Intent(Intent.ACTION_SEND)
+                .apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, textInput) }
 
+            context.startActivity(intentShare)
+        }) { Text("Поделиться текстом") }
     }
 
 
