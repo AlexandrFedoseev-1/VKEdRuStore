@@ -59,7 +59,26 @@ fun Greeting(modifier: Modifier = Modifier) {
                 .putExtra("text", textInput)
             context.startActivity(intent)
         }) { Text("Открыть вторую Activity") }
+        Button(onClick = {
+            val number = textInput.replace(" ", "")
+            if (!isPhoneValid(number)) {
+                Toast.makeText(context, "Неверный формат номера", Toast.LENGTH_SHORT).show()
+            } else {
+                val encodedNumber = Uri.encode(number)
+                val intentCall = Intent(Intent.ACTION_DIAL)
+                    .apply { data = "tel:$encodedNumber".toUri() }
+                context.startActivity(intentCall)
+            }
+        }) { Text("Позвонить другу") }
+
     }
+
+
+}
+
+private fun isPhoneValid(phone: String): Boolean {
+    val regex = Regex("^\\+?[0-9]{2,15}$")
+    return regex.matches(phone) && phone.isNotBlank()
 }
 
 
