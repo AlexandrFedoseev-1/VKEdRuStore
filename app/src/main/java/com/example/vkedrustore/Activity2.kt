@@ -21,7 +21,7 @@ class Activity2 : ComponentActivity() {
             VKEdRuStoreTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting2(
-                        name = "Android",
+                        text = intent.getStringExtra("text") ?: "",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -31,10 +31,12 @@ class Activity2 : ComponentActivity() {
 }
 
 @Composable
-fun Greeting2(name: String, modifier: Modifier = Modifier) {
+fun Greeting2(text: String, modifier: Modifier = Modifier) {
+
+
     Text(
-        text = "Hello $name!",
-        modifier = modifier
+        text = text,
+        modifier = modifier,
     )
 }
 
