@@ -1,4 +1,4 @@
-package com.example.vkedrustore.appList
+package com.example.vkedrustore.presentation.appList
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column

@@ -1,5 +1,6 @@
-package com.example.vkedrustore.appList
+package com.example.vkedrustore.presentation.appList
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.vkedrustore.R
 
 @Composable
-fun AppListTopBar(modifier: Modifier = Modifier) {
+fun AppListTopBar(modifier: Modifier = Modifier, viewModel: AppListViewModel) {
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -33,6 +34,7 @@ fun AppListTopBar(modifier: Modifier = Modifier) {
             contentDescription = "Логотип RuStore",
             tint = Color.White,
             modifier = Modifier.size(28.dp)
+                .clickable{viewModel.sayHi()}
         )
 
         Spacer(modifier = Modifier.width(12.dp))

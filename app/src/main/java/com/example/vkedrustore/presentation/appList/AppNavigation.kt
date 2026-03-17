@@ -1,17 +1,16 @@
-package com.example.vkedrustore.appList
+package com.example.vkedrustore.presentation.appList
 
-import android.util.Log
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
-import com.example.vkedrustore.appDetails.AppDetailsScreen
+import com.example.vkedrustore.presentation.appDetails.AppDetailsScreen
 
 @Composable
-fun AppNavigation(modifier: Modifier) {
+fun AppNavigation(modifier: Modifier,snackbarHostState: SnackbarHostState
+) {
     val navController = rememberNavController()
 
     NavHost(
@@ -19,7 +18,7 @@ fun AppNavigation(modifier: Modifier) {
         startDestination = "appList"
     ) {
         composable("appList") {
-            AppListScreen(onAppClick = { navController.navigate("appDetails") })
+            AppListScreen(snackbarHostState = snackbarHostState, onAppClick = { navController.navigate("appDetails") })
         }
 
         composable(route = "appDetails") {

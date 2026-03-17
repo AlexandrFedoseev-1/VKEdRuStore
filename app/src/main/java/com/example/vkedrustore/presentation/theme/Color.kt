@@ -1,4 +1,4 @@
-package com.example.vkedrustore.ui.theme
+package com.example.vkedrustore.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
