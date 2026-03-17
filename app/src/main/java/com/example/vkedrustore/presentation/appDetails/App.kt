@@ -1,4 +1,4 @@
-package com.example.vkedrustore.appDetails
+package com.example.vkedrustore.presentation.appDetails
 
 data class App(
     val name: String,

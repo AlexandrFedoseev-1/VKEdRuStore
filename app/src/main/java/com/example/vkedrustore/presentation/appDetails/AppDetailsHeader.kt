@@ -1,4 +1,4 @@
-package com.example.vkedrustore.appDetails
+package com.example.vkedrustore.presentation.appDetails
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.vkedrustore.R
-import com.example.vkedrustore.ui.theme.VkEducationTheme
+import com.example.vkedrustore.presentation.theme.VkEducationTheme
 import kotlin.math.roundToInt
 
 

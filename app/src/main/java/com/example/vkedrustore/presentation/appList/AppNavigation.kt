@@ -1,14 +1,11 @@
-package com.example.vkedrustore.appList
+package com.example.vkedrustore.presentation.appList
 
-import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
-import com.example.vkedrustore.appDetails.AppDetailsScreen
+import com.example.vkedrustore.presentation.appDetails.AppDetailsScreen
 
 @Composable
 fun AppNavigation(modifier: Modifier) {

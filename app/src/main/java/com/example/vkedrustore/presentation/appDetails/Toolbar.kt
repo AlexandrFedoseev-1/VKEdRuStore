@@ -1,6 +1,5 @@
-package com.example.vkedrustore.appDetails
+package com.example.vkedrustore.presentation.appDetails
 
-import android.R.attr.contentDescription
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.vkedrustore.ui.theme.VkEducationTheme
+import com.example.vkedrustore.presentation.theme.VkEducationTheme
 
 
 @Composable

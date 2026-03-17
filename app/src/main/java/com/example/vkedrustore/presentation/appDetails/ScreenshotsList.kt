@@ -1,4 +1,4 @@
-package com.example.vkedrustore.appDetails
+package com.example.vkedrustore.presentation.appDetails
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,7 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.vkedrustore.R
-import com.example.vkedrustore.ui.theme.VkEducationTheme
+import com.example.vkedrustore.presentation.theme.VkEducationTheme
 
 
 @Composable

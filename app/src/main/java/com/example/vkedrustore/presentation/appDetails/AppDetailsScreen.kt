@@ -1,4 +1,4 @@
-package com.example.vkedrustore.appDetails
+package com.example.vkedrustore.presentation.appDetails
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
@@ -22,7 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.vkedrustore.R
-import com.example.vkedrustore.ui.theme.VkEducationTheme
+import com.example.vkedrustore.presentation.theme.VkEducationTheme
 
 
 @Composable

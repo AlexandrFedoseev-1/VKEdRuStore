@@ -1,4 +1,4 @@
-package com.example.vkedrustore.appDetails
+package com.example.vkedrustore.presentation.appDetails
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.vkedrustore.R
-import com.example.vkedrustore.ui.theme.VkEducationTheme
+import com.example.vkedrustore.presentation.theme.VkEducationTheme
 
 
 @Composable
