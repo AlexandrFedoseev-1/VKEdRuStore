@@ -2,27 +2,37 @@ package com.example.vkedrustore.presentation.appList
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.vkedrustore.presentation.appDetails.AppDetailsLoading
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun AppListScreen(
     onAppClick: () -> Unit,
+    snackbarHostState: SnackbarHostState,
     modifier: Modifier = Modifier
 ) {
+    val viewModel: AppListViewModel = viewModel()
 
+    val screenState by viewModel.state.collectAsStateWithLifecycle()
+    val events = viewModel.events
+
+    ObserveEvents(events = events, snackbarHostState = snackbarHostState)
 
     Column(
         modifier = modifier
@@ -30,8 +40,7 @@ fun AppListScreen(
             .background(MaterialTheme.colorScheme.primary)
             .systemBarsPadding()
     ) {
-        AppListTopBar()
-
+        AppListTopBar(viewModel = viewModel)
 
         Surface(
             modifier = Modifier
@@ -39,22 +48,36 @@ fun AppListScreen(
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)),
             color = Color.White
         ) {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp)
-            ) {
-                items(
-                    items = mockAppList,
-                ) { app ->
-                    AppListItem(
-                        app = app,
-                        onAppClick = onAppClick
-                    )
+            when (val currentState = screenState) {
+                is AppListState.Loading -> {
+                    AppDetailsLoading()
 
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = Color.LightGray.copy(alpha = 0.3f)
-                    )
+                }
+
+                is AppListState.Success -> {
+                    AppListContent(appList = currentState.apps, onAppClick = onAppClick)
+                }
+
+                is AppListState.Error -> {
+                    Text("Error")
+                }
+            }
+        }
+
+    }
+}
+
+@Composable
+private fun ObserveEvents(
+    events: Flow<AppListEvent>,
+    snackbarHostState: SnackbarHostState,
+) {
+
+    LaunchedEffect(Unit) {
+        events.collect { event ->
+            when (event) {
+                is AppListEvent.ShowSnackBar -> {
+                    snackbarHostState.showSnackbar(event.message)
                 }
             }
         }
