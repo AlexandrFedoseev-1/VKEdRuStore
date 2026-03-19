@@ -1,4 +1,4 @@
-package com.example.vkedrustore.presentation.appList
+package com.example.vkedrustore.domain
 
 data class AppItem(
     val id: String,

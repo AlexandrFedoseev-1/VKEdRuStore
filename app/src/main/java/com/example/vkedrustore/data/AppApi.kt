@@ -26,4 +26,77 @@ class AppApi {
         )
         return app
     }
+
+    suspend fun getListApp(): List<AppItemDto> {
+        delay(2.seconds)
+        val mockAppList = listOf(
+            AppItemDto(
+                id = "1",
+                title = "СберБанк Онлайн — с Салютом",
+                subtitle = "Больше чем банк",
+                category = "Финансы",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ),
+            AppItemDto(
+                id = "2",
+                title = "Яндекс.Браузер — с Алисой",
+                subtitle = "Быстрый и безопасный браузер",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ),
+            AppItemDto(
+                id = "3",
+                title = "Почта Mail.ru",
+                subtitle = "Почтовый клиент для любых ящиков",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ),
+            AppItemDto(
+                id = "4",
+                title = "Яндекс Навигатор",
+                subtitle = "Парковки и заправки — по пути",
+                category = "Транспорт",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ),
+            AppItemDto(
+                id = "5",
+                title = "Мой МТС",
+                subtitle = "Мой МТС — центр экосистемы МТС",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ), AppItemDto(
+                id = "6",
+                title = "Мой МТС",
+                subtitle = "Мой МТС — центр экосистемы МТС",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ), AppItemDto(
+                id = "7",
+                title = "Мой МТС",
+                subtitle = "Мой МТС — центр экосистемы МТС",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ), AppItemDto(
+                id = "8",
+                title = "Мой МТС",
+                subtitle = "Мой МТС — центр экосистемы МТС",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ), AppItemDto(
+                id = "9",
+                title = "Мой МТС",
+                subtitle = "Мой МТС — центр экосистемы МТС",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            ),
+            AppItemDto(
+                id = "10",
+                title = "Яндекс — с Алисой",
+                subtitle = "Яндекс — поиск всегда под рукой",
+                category = "Инструменты",
+                iconUrl = "https://img.icons8.com/external-others-inmotus-design/1200/external-Yandex-browser-others-inmotus-design-2.jpg"
+            )
+        )
+        return mockAppList
+    }
 }
