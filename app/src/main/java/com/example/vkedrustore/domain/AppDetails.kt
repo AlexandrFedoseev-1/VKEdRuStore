@@ -1,4 +1,6 @@
-package com.example.vkedrustore.presentation.appDetails
+package com.example.vkedrustore.domain
+
+import com.example.vkedrustore.domain.Category
 
 data class AppDetails(
     val name: String,

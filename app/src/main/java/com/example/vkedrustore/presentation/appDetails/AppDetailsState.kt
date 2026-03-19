@@ -1,6 +1,7 @@
 package com.example.vkedrustore.presentation.appDetails
 
 import androidx.compose.runtime.Immutable
+import com.example.vkedrustore.domain.AppDetails
 
 
 @Immutable
