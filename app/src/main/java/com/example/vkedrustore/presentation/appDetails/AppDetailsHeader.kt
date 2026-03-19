@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.vkedrustore.R
+import com.example.vkedrustore.domain.AppDetails
+import com.example.vkedrustore.domain.Category
 import com.example.vkedrustore.presentation.theme.VkEducationTheme
 import kotlin.math.roundToInt
 
