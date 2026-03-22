@@ -2,9 +2,10 @@ package com.example.vkedrustore.data
 
 import com.example.vkedrustore.domain.AppDetails
 import com.example.vkedrustore.domain.AppDetailsRepository
+import javax.inject.Inject
 
-class AppDetailsRepositorImpl : AppDetailsRepository {
-    private val appApi = AppApi()
+class AppDetailsRepositorImpl @Inject constructor(  private val appApi: AppApi) : AppDetailsRepository {
+
     private val mapper = AppDetailsMapper()
 
     override suspend fun get(): AppDetails {
