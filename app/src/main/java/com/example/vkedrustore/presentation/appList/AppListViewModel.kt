@@ -2,17 +2,19 @@ package com.example.vkedrustore.presentation.appList
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.vkedrustore.data.AppListRepositoryImpl
 import com.example.vkedrustore.domain.AppListRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AppListViewModel : ViewModel() {
-
-    private val repository: AppListRepository = AppListRepositoryImpl()
+@HiltViewModel
+class AppListViewModel @Inject constructor(
+    private val repository: AppListRepository
+) : ViewModel() {
 
     private val _state = MutableStateFlow<AppListState>(AppListState.Loading)
     val state: StateFlow<AppListState> = _state
@@ -25,7 +27,10 @@ class AppListViewModel : ViewModel() {
             _events.send(AppListEvent.ShowSnackBar(message = "Привет!"))
         }
     }
-    init { getAppItems() }
+
+    init {
+        getAppItems()
+    }
 
     fun getAppItems() {
         viewModelScope.launch {
