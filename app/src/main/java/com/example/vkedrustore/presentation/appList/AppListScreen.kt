@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun AppListScreen(
-    onAppClick: () -> Unit,
+    onAppClick: (String) -> Unit,
     snackbarHostState: SnackbarHostState,
     modifier: Modifier = Modifier
 ) {

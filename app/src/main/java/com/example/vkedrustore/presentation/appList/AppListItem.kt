@@ -26,13 +26,13 @@ import com.example.vkedrustore.domain.AppItem
 @Composable
 fun AppListItem(
     app: AppItem,
-    onAppClick: () -> Unit,
+    onAppClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable { onAppClick() }
+            .clickable { onAppClick(app.id) }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

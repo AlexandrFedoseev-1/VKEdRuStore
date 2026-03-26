@@ -8,8 +8,8 @@ class AppDetailsRepositorImpl @Inject constructor(  private val appApi: AppApi) 
 
     private val mapper = AppDetailsMapper()
 
-    override suspend fun get(): AppDetails {
-        val dto = appApi.get()
+    override suspend fun get(id: String): AppDetails {
+        val dto = appApi.getAppDetails(id)
         val domain = mapper.toDomain(dto)
         return domain
     }

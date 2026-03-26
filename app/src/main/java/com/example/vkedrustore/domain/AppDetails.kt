@@ -1,11 +1,10 @@
 package com.example.vkedrustore.domain
 
-import com.example.vkedrustore.domain.Category
-
 data class AppDetails(
+    val id: String,
     val name: String,
     val developer: String,
-    val category: Category,
+    val category: String,
     val ageRating: Int,
     val size: Float,
     val iconUrl: String,

@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.vkedrustore.R
 import com.example.vkedrustore.domain.AppDetails
-import com.example.vkedrustore.domain.Category
 import com.example.vkedrustore.presentation.theme.VkEducationTheme
 import kotlin.math.roundToInt
 
@@ -50,7 +49,7 @@ fun AppDetailsHeader(
         Spacer(Modifier.width(16.dp))
         Column {
             Text(
-                text = getCategoryText(appDetails.category),
+                text = appDetails.category,
                 color = MaterialTheme.colorScheme.secondary,
                 fontSize = 12.sp,
             )
@@ -87,21 +86,15 @@ fun AppDetailsHeader(
     }
 }
 
-// Статичные строки, которые не приходят из бэкенда
-// нужно хранить в ресурсах (strings.xml).
-@Composable
-private fun getCategoryText(category: Category): String = when (category) {
-    Category.APP -> stringResource(R.string.category_app)
-    Category.GAME -> stringResource(R.string.category_game)
-}
 
 @Preview
 @Composable
 private fun Preview() {
     val appDetails = AppDetails(
+        id = "1",
         name = "Гильдия Героев: Экшен ММО РПГ",
         developer = "VK Play",
-        category = Category.GAME,
+        category = "Игры",
         ageRating = 12,
         size = 223.7f,
         screenshotUrlList = listOf(

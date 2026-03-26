@@ -14,7 +14,7 @@ import com.example.vkedrustore.domain.AppItem
 @Composable
 fun AppListContent(
     appList: List<AppItem>,
-    onAppClick: () -> Unit,
+    onAppClick: (String) -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),

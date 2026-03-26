@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.Flow
 @Composable
 fun AppDetailsScreen(
     modifier: Modifier = Modifier,
+    appId: String,
     onBackClick: () -> Unit,
 ) {
     val viewModel = hiltViewModel<AppDetailsViewModel>()
@@ -31,6 +32,7 @@ fun AppDetailsScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
 
+    viewModel.getAppDetails(appId)
 
     ObserveEvents(
         events = events,
@@ -55,7 +57,7 @@ fun AppDetailsScreen(
 
             is AppDetailsState.Error -> {
                 AppDetailsError(
-                    onRefreshClick = { viewModel.getAppDetails() },
+                    onRefreshClick = { viewModel.getAppDetails(appId) },
                     modifier = Modifier
                         .fillMaxSize()
                         .safeDrawingPadding()
