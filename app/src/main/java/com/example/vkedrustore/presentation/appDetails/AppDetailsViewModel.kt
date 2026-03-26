@@ -14,7 +14,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class AppDetailsViewModel @Inject constructor(private val getAppDetailsUseCase: GetAppDetailsUseCase) : ViewModel() {
+class AppDetailsViewModel @Inject constructor(private val getAppDetailsUseCase: GetAppDetailsUseCase) :
+    ViewModel() {
 
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
     val state = _state.asStateFlow()
@@ -22,9 +23,6 @@ class AppDetailsViewModel @Inject constructor(private val getAppDetailsUseCase: 
     private val _events = Channel<AppDetailsEvent>(BUFFERED)
     val events = _events.receiveAsFlow()
 
-    init {
-        getAppDetails()
-    }
 
     fun showUnderDevelopmentMessage() {
         viewModelScope.launch {
@@ -42,12 +40,12 @@ class AppDetailsViewModel @Inject constructor(private val getAppDetailsUseCase: 
         }
     }
 
-    fun getAppDetails() {
+    fun getAppDetails(id: String) {
         viewModelScope.launch {
             _state.value = AppDetailsState.Loading
 
             runCatching {
-                val appDetails = getAppDetailsUseCase()
+                val appDetails = getAppDetailsUseCase(id)
                 _state.value = AppDetailsState.Content(
                     appDetails = appDetails,
                     descriptionCollapsed = false,
