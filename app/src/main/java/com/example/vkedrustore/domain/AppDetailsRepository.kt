@@ -1,5 +1,7 @@
 package com.example.vkedrustore.domain
 
+import kotlinx.coroutines.flow.Flow
+
 interface AppDetailsRepository {
-    suspend fun get(id: String): AppDetails
+    suspend fun getAppDetails(id: String): Flow<AppDetails>
 }

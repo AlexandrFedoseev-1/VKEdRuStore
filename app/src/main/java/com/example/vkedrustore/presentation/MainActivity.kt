@@ -11,7 +11,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.example.vkedrustore.presentation.appList.AppNavigation
+import com.example.vkedrustore.presentation.navigation.AppNavigation
 import com.example.vkedrustore.presentation.theme.VkEducationTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -30,8 +30,10 @@ class MainActivity : ComponentActivity() {
                         SnackbarHost(hostState = snackbarHostState)
                     }
                 ) { innerPadding ->
-                    AppNavigation(Modifier.padding(innerPadding),
-                        snackbarHostState = snackbarHostState )
+                    AppNavigation(
+                        Modifier.padding(innerPadding),
+                        snackbarHostState = snackbarHostState
+                    )
                 }
 
             }

@@ -1,8 +1,14 @@
 package com.example.vkedrustore.di
 
+import android.app.Application
+import androidx.room.Room
 import com.example.vkedrustore.data.AppApi
+import com.example.vkedrustore.data.AppDetailsMapper
 import com.example.vkedrustore.data.AppDetailsRepositorImpl
 import com.example.vkedrustore.data.AppListRepositoryImpl
+import com.example.vkedrustore.data.db.AppDatabase
+import com.example.vkedrustore.data.db.AppDetailsDao
+import com.example.vkedrustore.data.db.AppDetailsEntityMapper
 import com.example.vkedrustore.domain.AppDetailsRepository
 import com.example.vkedrustore.domain.AppListRepository
 import com.example.vkedrustore.domain.GetAppDetailsUseCase
@@ -29,6 +35,7 @@ object AppModule {
             .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
             .build()
     }
+
     @Provides
     @Singleton
     fun provideAppApi(retrofit: Retrofit): AppApi {
@@ -37,8 +44,41 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAppDetailsRepository(appApi: AppApi): AppDetailsRepository {
-        return AppDetailsRepositorImpl(appApi)
+    fun provideDatabase(app: Application): AppDatabase {
+        return Room.databaseBuilder(
+            app,
+            AppDatabase::class.java,
+            AppDatabase.DATABASE_NAME
+        ).build()
+    }
+
+    @Provides
+    @Singleton
+    fun providesAppDetailsDao(database: AppDatabase): AppDetailsDao{
+        return database.appDetailsDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsEntityMapper(): AppDetailsEntityMapper {
+        return AppDetailsEntityMapper()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsMapper(): AppDetailsMapper {
+        return AppDetailsMapper()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsRepository(
+        appApi: AppApi,
+        dao: AppDetailsDao,
+        mapper: AppDetailsMapper,
+        entityMapper: AppDetailsEntityMapper
+        ): AppDetailsRepository {
+        return AppDetailsRepositorImpl(appApi,dao,mapper,entityMapper)
     }
 
     @Provides
