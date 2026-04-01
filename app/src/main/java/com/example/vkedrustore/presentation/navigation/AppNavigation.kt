@@ -1,14 +1,13 @@
-package com.example.vkedrustore.presentation.appList
+package com.example.vkedrustore.presentation.navigation
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import com.example.vkedrustore.presentation.appDetails.AppDetailsScreen
+import com.example.vkedrustore.presentation.appList.AppListScreen
 
 @Composable
 fun AppNavigation(
@@ -18,21 +17,16 @@ fun AppNavigation(
 
     NavHost(
         navController = navController,
-        startDestination = "appList"
+        startDestination = AppListRoute
     ) {
-        composable("appList") {
+        composable<AppListRoute> {
             AppListScreen(snackbarHostState = snackbarHostState, onAppClick = { appId ->
-                navController.navigate("appDetails/$appId")
+                navController.navigate(AppDetailsRoute(appId))
             })
         }
 
-        composable(
-            route = "appDetails/{appId}",
-            arguments = listOf(navArgument("appId") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val appId = backStackEntry.arguments?.getString("appId") ?: ""
-            requireNotNull(appId) { "appId is null" }
-            AppDetailsScreen(appId = appId, onBackClick = { navController.popBackStack() })
+        composable<AppDetailsRoute> { backStackEntry ->
+            AppDetailsScreen(onBackClick = { navController.popBackStack() })
         }
     }
 }
