@@ -67,10 +67,12 @@ fun AppDetailsScreen(
                     content = currentState,
                     onBackClick = {
                         onBackClick()
-                        viewModel.showUnderDevelopmentMessage()
                     },
                     onShareClick = {
                         viewModel.showUnderDevelopmentMessage()
+                    },
+                    onWishlistClick = {
+                        viewModel.toggleWishlist()
                     },
                     onInstallClick = {
                         viewModel.showUnderDevelopmentMessage()

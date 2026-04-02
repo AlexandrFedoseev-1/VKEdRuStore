@@ -6,6 +6,7 @@ import com.example.vkedrustore.domain.AppDetails
 import com.example.vkedrustore.domain.AppDetailsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.transform
 import javax.inject.Inject
@@ -19,7 +20,7 @@ class AppDetailsRepositorImpl @Inject constructor(
 ) :
     AppDetailsRepository {
 
-    override suspend fun getAppDetails(id: String): Flow<AppDetails> =
+    override suspend fun observeAppDetails(id: String): Flow<AppDetails> =
         dao.getAppDetails(id).transform { entity ->
             if (entity != null) {
                 emit(entityMapper.toDomain(entity))
@@ -29,4 +30,11 @@ class AppDetailsRepositorImpl @Inject constructor(
                 dao.insertAppDetails(entityMapper.toEntity(domain))
             }
         }.flowOn(Dispatchers.IO)
+
+    override suspend fun toggleWishlist(id: String) {
+        val currentEntity = dao.getAppDetails(id).first()
+        currentEntity?.let {
+            dao.updateWishlistStatus(id, !it.isInWishlist)
+        }
+    }
 }
