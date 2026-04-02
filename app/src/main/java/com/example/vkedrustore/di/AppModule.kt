@@ -12,6 +12,7 @@ import com.example.vkedrustore.data.db.AppDetailsEntityMapper
 import com.example.vkedrustore.domain.AppDetailsRepository
 import com.example.vkedrustore.domain.AppListRepository
 import com.example.vkedrustore.domain.GetAppDetailsUseCase
+import com.example.vkedrustore.domain.ToggleWishlistUseCase
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -49,7 +50,7 @@ object AppModule {
             app,
             AppDatabase::class.java,
             AppDatabase.DATABASE_NAME
-        ).build()
+        ).addMigrations(AppDatabase.MIGRATION_1_2).build()
     }
 
     @Provides
@@ -85,6 +86,12 @@ object AppModule {
     @Singleton
     fun provideGetAppDetailsUseCase(repository: AppDetailsRepository): GetAppDetailsUseCase {
         return GetAppDetailsUseCase(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideToggleWishlistUseCase(repository: AppDetailsRepository): ToggleWishlistUseCase {
+        return ToggleWishlistUseCase(repository)
     }
 
     @Provides

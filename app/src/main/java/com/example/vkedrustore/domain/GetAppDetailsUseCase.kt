@@ -6,5 +6,5 @@ class GetAppDetailsUseCase(
     private val appDetailsRepository: AppDetailsRepository,
 ) {
     suspend operator fun invoke(id: String): Flow<AppDetails> =
-        appDetailsRepository.getAppDetails(id)
+        appDetailsRepository.observeAppDetails(id)
 }

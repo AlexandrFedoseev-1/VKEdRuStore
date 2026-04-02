@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.example.vkedrustore.domain.GetAppDetailsUseCase
+import com.example.vkedrustore.domain.ToggleWishlistUseCase
 import com.example.vkedrustore.presentation.navigation.AppDetailsRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -20,6 +21,7 @@ import javax.inject.Inject
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
     private val getAppDetailsUseCase: GetAppDetailsUseCase,
+    private val toggleWishlistUseCase: ToggleWishlistUseCase,
     savedStateHandle: SavedStateHandle
 ) :
     ViewModel() {
@@ -51,6 +53,11 @@ class AppDetailsViewModel @Inject constructor(
             } else {
                 currentState
             }
+        }
+    }
+    fun toggleWishlist() {
+        viewModelScope.launch {
+            toggleWishlistUseCase(appId)
         }
     }
 

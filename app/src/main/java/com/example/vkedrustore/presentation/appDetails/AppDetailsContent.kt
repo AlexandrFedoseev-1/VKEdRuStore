@@ -23,6 +23,7 @@ fun AppDetailsContent(
     content: AppDetailsState.Content,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
+    onWishlistClick: () -> Unit,
     onInstallClick: () -> Unit,
     onReadMoreClick: () -> Unit,
     onDeveloperClick: () -> Unit,
@@ -33,8 +34,10 @@ fun AppDetailsContent(
 
     Column(modifier.verticalScroll(rememberScrollState())) {
         Toolbar(
+            isInWishlist = content.appDetails.isInWishlist,
             onBackClick = onBackClick,
             onShareClick = onShareClick,
+            onWishlistClick = onWishlistClick,
         )
         Spacer(Modifier.height(8.dp))
         AppDetailsHeader(
@@ -105,6 +108,7 @@ private fun Preview() {
             onReadMoreClick = {},
             onBackClick = {},
             onShareClick = {},
+            onWishlistClick = {},
             onInstallClick = {},
             onDeveloperClick = {},
             modifier = Modifier.fillMaxSize(),
